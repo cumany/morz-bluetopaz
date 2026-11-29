@@ -1119,6 +1119,20 @@ body.bt-folder-colorful #morz .file-tree .tree-dir:hover {
 body.bt-folder-colorful #morz .file-tree .tree-dir.selected {
   background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
 }
+/* 层级引导线跟随所在文件夹的色调：Morz 在行上输出 data-parent-tone（最近父文件夹）。
+   整行共用一个颜色（不再按层分色），和左侧彩色文件夹条保持一致。 */
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="0"] { --tree-guide-color: var(--bt-folder-0); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="1"] { --tree-guide-color: var(--bt-folder-1); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="2"] { --tree-guide-color: var(--bt-folder-2); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="3"] { --tree-guide-color: var(--bt-folder-3); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="4"] { --tree-guide-color: var(--bt-folder-4); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="5"] { --tree-guide-color: var(--bt-folder-5); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="6"] { --tree-guide-color: var(--bt-folder-6); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="7"] { --tree-guide-color: var(--bt-folder-7); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="8"] { --tree-guide-color: var(--bt-folder-8); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="9"] { --tree-guide-color: var(--bt-folder-9); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="10"] { --tree-guide-color: var(--bt-folder-10); }
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="11"] { --tree-guide-color: var(--bt-folder-11); }
 
 /* 标签：描边 / 去底色。形状仍由基础 .md-tag 的 pill 决定。 */
 body.bt-tag-outlined #write .md-tag {
