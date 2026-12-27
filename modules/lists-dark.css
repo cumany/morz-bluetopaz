@@ -1,0 +1,10 @@
+/* Blue Topaz — lists dark patch. */
+
+:root {
+  --btf-bt-accent: #2d82cc;
+  --btf-bt-border: #343434;
+  --btf-bt-checkbox-radius: 4px;
+  --btf-bt-bg: rgba(21, 21, 21, 0.85);
+  --btf-bt-muted: #8a8a8a;
+  --btf-bt-text: #c6c6c6;
+}

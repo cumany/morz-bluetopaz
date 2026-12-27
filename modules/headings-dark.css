@@ -1,0 +1,24 @@
+/* Blue Topaz — headings dark patch. */
+
+:root {
+  --btf-bt-h1: hsl(78, 62%, 47%);
+  --btf-bt-h2: hsl(118, 42%, 49%);
+  --btf-bt-h3: hsl(180, 53%, 48%);
+  --btf-bt-h4: hsl(216, 69%, 68%);
+  --btf-bt-h5: hsl(258, 79%, 77%);
+  --btf-bt-h6: hsl(290, 85%, 81%);
+  --btf-bt-border: #343434;
+  --btf-bt-heading-line-height: 1.32;
+  --btf-bt-ui-font: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --btf-bt-accent-strong: #5aa7e8;
+  --btf-bt-accent: #2d82cc;
+}
+
+:root {
+  --bt-h1: hsl(78, 62%, 47%);
+  --bt-h2: hsl(118, 42%, 49%);
+  --bt-h3: hsl(180, 53%, 48%);
+  --bt-h4: hsl(216, 69%, 68%);
+  --bt-h5: hsl(258, 79%, 77%);
+  --bt-h6: hsl(290, 85%, 81%);
+}

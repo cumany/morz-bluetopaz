@@ -1,0 +1,55 @@
+/* Blue Topaz for Morz — code: 行内代码、代码块、圆角卡片与语法高亮。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "等距更纱黑体 SC", "Microsoft YaHei Mono", monospace;
+  --btf-bt-inline-bg: #eef4fb;
+  --btf-bt-inline-color: #c05621;
+  --btf-bt-code-bg: #f6f8fb;
+  --btf-bt-code-border: #e1e8f0;
+  --btf-bt-code-text: #2b3440;
+  --btf-bt-radius: 8px;
+  --btf-bt-shadow: 0 8px 22px rgba(31, 66, 112, 0.07);
+}
+
+:root {
+  --bt-code-bg: #f6f8fb;
+  --bt-code-border: #e1e8f0;
+  --bt-code-text: #2b3440;
+  --bt-inline-bg: #eef4fb;
+  --bt-inline-color: #c05621;
+  --bt-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "等距更纱黑体 SC", "Microsoft YaHei Mono", monospace;
+  --monospace: var(--bt-mono, var(--btf-bt-mono));
+  --inline-code-bg: var(--bt-inline-bg, var(--btf-bt-inline-bg));
+  --inline-code-color: var(--bt-inline-color, var(--btf-bt-inline-color));
+  --code-block-bg: var(--bt-code-bg, var(--btf-bt-code-bg));
+  --code-block-border: var(--bt-code-border, var(--btf-bt-code-border));
+  --code-block-color: var(--bt-code-text, var(--btf-bt-code-text));
+  --cm-keyword: #a626a4;
+  --cm-number: #986801;
+  --cm-def: #4078c0;
+  --cm-type: #c18401;
+  --cm-property: #4078c0;
+  --cm-operator: #0184bc;
+  --cm-comment: #a0a1a7;
+  --cm-string: #50a14f;
+  --cm-string-2: #0184bc;
+  --cm-meta: #986801;
+  --cm-builtin: #4078c0;
+  --cm-tag: #e45649;
+  --cm-attribute: #986801;
+  --cm-header: #e45649;
+}
+
+#write .cm-line .md-code { color: var(--bt-inline-color, var(--btf-bt-inline-color)); background: var(--bt-inline-bg, var(--btf-bt-inline-bg)); }
+
+/* Inline code and code blocks. */
+#write code { color: var(--bt-inline-color, var(--btf-bt-inline-color)); background: var(--bt-inline-bg, var(--btf-bt-inline-bg)); border-radius: 4px; padding: 0.08em 0.35em; }
+
+#write pre.md-fences { border-radius: var(--bt-radius, var(--btf-bt-radius)); box-shadow: var(--bt-shadow, var(--btf-bt-shadow)); }
+
+.md-live .md-fences.md-code-first { border-top-left-radius: var(--bt-radius, var(--btf-bt-radius)); border-top-right-radius: var(--bt-radius, var(--btf-bt-radius)); }
+
+.md-live .md-fences.md-code-last { border-bottom-left-radius: var(--bt-radius, var(--btf-bt-radius)); border-bottom-right-radius: var(--bt-radius, var(--btf-bt-radius)); }
+
+.md-live .md-fences.md-code-first.md-code-last { border-radius: var(--bt-radius, var(--btf-bt-radius)); }

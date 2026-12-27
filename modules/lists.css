@@ -1,0 +1,141 @@
+/* Blue Topaz for Morz — lists: 列表标记、任务复选框与圆形勾选框。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-accent: #468eeb;
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-checkbox-radius: 4px;
+  --btf-bt-bg: #ffffff;
+  --btf-bt-muted: #6f7c8c;
+  --btf-bt-text: #1b2430;
+}
+
+/* @settings
+name: Blue Topaz · Lists & tasks
+id: morz-blue-topaz-lists
+settings:
+  -
+    id: bt-ui-list-heading
+    type: heading
+    slot: lists
+    title: Lists
+    title.zh: 列表
+    level: 1
+  -
+    id: bt-list-colorful-ul
+    type: class-toggle
+    slot: lists
+    title: Colorful bullets
+    title.zh: 彩色无序列表
+    default: false
+  -
+    id: bt-list-colorful-ol
+    type: class-toggle
+    slot: lists
+    title: Colorful numbers
+    title.zh: 彩色有序列表
+    default: false
+  -
+    id: bt-ui-checkbox-heading
+    type: heading
+    slot: lists
+    title: Checkbox
+    title.zh: 勾选框
+    level: 1
+  -
+    id: bt-checkbox-round
+    type: class-toggle
+    slot: lists
+    title: Round checkbox
+    title.zh: 圆形勾选框
+    default: false
+*/
+
+:root {
+  --bt-checkbox-radius: 4px;
+}
+
+.md-live .md-list-bullet { color: var(--bt-accent, var(--btf-bt-accent)); }
+
+.md-live .md-list-number { color: var(--bt-accent, var(--btf-bt-accent)); font-weight: 600; }
+
+.md-live .md-task-checkbox { accent-color: var(--bt-accent, var(--btf-bt-accent)); }
+
+#write li { line-height: 1.78; }
+
+/* Topaz checkboxes: crisp square with a tick, instead of the OS widget. */
+/* 悬挂缩进按 checkbox 的实际占宽（1.02em + 两侧 margin）算，
+   这样 Callout/引用里的任务文字仍与正文对齐。 */
+.md-live .md-li-task { --md-marker: 1.52em; }
+
+.md-live .md-task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.02em;
+  height: 1.02em;
+  margin: 0 0.42em 0 0.08em;
+  border: 1.5px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 45%, var(--bt-border, var(--btf-bt-border)));
+  border-radius: var(--bt-checkbox-radius, var(--btf-bt-checkbox-radius));
+  background: var(--bt-bg, var(--btf-bt-bg));
+  display: inline-grid;
+  place-content: center;
+  vertical-align: -0.13em;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+
+.md-live .md-task-checkbox:hover { border-color: var(--bt-accent, var(--btf-bt-accent)); }
+
+.md-live .md-task-checkbox:checked {
+  border-color: var(--bt-accent, var(--btf-bt-accent));
+  background: var(--bt-accent, var(--btf-bt-accent));
+}
+
+.md-live .md-task-checkbox:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 0.76em;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.md-live .md-task-done { color: var(--bt-muted, var(--btf-bt-muted)); text-decoration-color: color-mix(in srgb, var(--bt-muted, var(--btf-bt-muted)) 55%, transparent); }
+
+/* 列表：标记按层级取色；有序/无序各用一条色相。 */
+body.bt-list-colorful-ul .md-live .md-list-bullet {
+  color: color-mix(in srgb, hsl(calc(205 + var(--md-list-depth, 0) * 32) 68% 52%) 80%, var(--bt-text, var(--btf-bt-text)));
+}
+
+body.bt-list-colorful-ol .md-live .md-list-number {
+  color: color-mix(in srgb, hsl(calc(240 + var(--md-list-depth, 0) * 32) 68% 52%) 80%, var(--bt-text, var(--btf-bt-text)));
+}
+
+/* 圆形勾选框。 */
+body.bt-checkbox-round .md-live .md-task-checkbox { border-radius: 50%; }
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+
+.md-live .md-task-checkbox {
+    border: 1.5px solid var(--bt-border, var(--btf-bt-border));
+  }
+
+.md-live .md-task-done {
+    text-decoration-color: var(--bt-muted, var(--btf-bt-muted));
+  }
+
+body.bt-list-colorful-ul .md-live .md-list-bullet {
+    color: hsl(205 68% 52%);
+  }
+
+body.bt-list-colorful-ol .md-live .md-list-number {
+    color: hsl(240 68% 52%);
+  }
+}
+
+/* 预览：彩色列表标记 */
+body.bt-list-colorful-ul .prefs-theme-preview-doc ul li::marker {
+  color: color-mix(in srgb, hsl(calc(205 + var(--md-list-depth, 0) * 32) 68% 52%) 80%, var(--bt-text, var(--btf-bt-text)));
+}
+body.bt-list-colorful-ol .prefs-theme-preview-doc ol li::marker {
+  color: color-mix(in srgb, hsl(calc(240 + var(--md-list-depth, 0) * 32) 68% 52%) 80%, var(--bt-text, var(--btf-bt-text)));
+}

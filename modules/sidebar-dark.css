@@ -1,0 +1,22 @@
+/* Blue Topaz — sidebar dark patch. */
+
+:root {
+  --btf-bt-sidebar: #151515;
+  --btf-bt-sidebar-image: none;
+  --btf-bt-accent-softer: rgba(45, 130, 204, 0.09);
+  --btf-bt-accent-soft: rgba(45, 130, 204, 0.17);
+  --btf-bt-text: #c6c6c6;
+  --btf-bt-accent: #2d82cc;
+  --btf-bt-folder-0: #e5534b;
+  --btf-bt-folder-1: #e8893a;
+  --btf-bt-folder-2: #d6a61e;
+  --btf-bt-folder-3: #58a55c;
+  --btf-bt-folder-4: #2e9e8f;
+  --btf-bt-folder-5: #2f86c9;
+  --btf-bt-folder-6: #7a6bd6;
+  --btf-bt-folder-7: #b75bb5;
+  --btf-bt-folder-8: #d65b83;
+  --btf-bt-folder-9: #8a6d4b;
+  --btf-bt-folder-10: #7f9b3a;
+  --btf-bt-folder-11: #5f7f8f;
+}

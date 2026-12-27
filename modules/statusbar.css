@@ -1,0 +1,10 @@
+/* Blue Topaz for Morz — statusbar: 状态栏外观。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-sidebar: #f4f7fb;
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-muted: #6f7c8c;
+}
+
+.statusbar { background: var(--bt-sidebar, var(--btf-bt-sidebar)); border-top: 1px solid var(--bt-border, var(--btf-bt-border)); color: var(--bt-muted, var(--btf-bt-muted)); }

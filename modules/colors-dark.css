@@ -1,0 +1,25 @@
+/* Blue Topaz — colors dark patch. */
+
+:root {
+  --bt-accent: #2d82cc;
+  --bt-accent-strong: #5aa7e8;
+  --bt-accent-soft: rgba(45, 130, 204, 0.17);
+  --bt-accent-softer: rgba(45, 130, 204, 0.09);
+  --bt-bg: rgba(21, 21, 21, 0.85);
+  --bt-bg-soft: #1b1b1b;
+  --bt-sidebar: #151515;
+  --bt-text: #c6c6c6;
+  --bt-muted: #8a8a8a;
+  --bt-border: #343434;
+  --bt-selection: rgba(45, 130, 204, 0.28);
+  --bt-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --bt-page-bg: rgba(21, 21, 21, 0.85);
+  --bt-page-bg-image: radial-gradient(1100px 460px at 50% -8%, rgba(45, 130, 204, 0.10), transparent 70%);
+  --bt-page-overlay: transparent;
+  --bt-sidebar-image: none;
+  color-scheme: dark;
+}
+
+/* Base pane behind the translucent --bt-bg layers: keep menus/modals solid and
+   let the editor show the same #151515 panel as the sidebar. */
+body.theme-dark { --ui-bg: #151515; }

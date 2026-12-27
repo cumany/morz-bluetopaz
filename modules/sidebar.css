@@ -1,0 +1,526 @@
+/* Blue Topaz for Morz — sidebar: 侧栏与文件树：彩色文件夹、文件夹图标、文件类型图标、行圆角、卡片行、层级导线。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-sidebar: #f4f7fb;
+  --btf-bt-sidebar-image: none;
+  --btf-bt-accent-softer: rgba(70, 142, 235, 0.055);
+  --btf-bt-accent-soft: rgba(70, 142, 235, 0.11);
+  --btf-bt-text: #1b2430;
+  --btf-bt-accent: #468eeb;
+  --btf-bt-folder-0: #e5534b;
+  --btf-bt-folder-1: #e8893a;
+  --btf-bt-folder-2: #d6a61e;
+  --btf-bt-folder-3: #58a55c;
+  --btf-bt-folder-4: #2e9e8f;
+  --btf-bt-folder-5: #2f86c9;
+  --btf-bt-folder-6: #7a6bd6;
+  --btf-bt-folder-7: #b75bb5;
+  --btf-bt-folder-8: #d65b83;
+  --btf-bt-folder-9: #8a6d4b;
+  --btf-bt-folder-10: #7f9b3a;
+  --btf-bt-folder-11: #5f7f8f;
+}
+
+/* @settings
+name: Blue Topaz · Sidebar & file tree
+id: morz-blue-topaz-sidebar
+settings:
+  -
+    id: bt-ui-file-heading
+    type: heading
+    slot: sidebar
+    title: File list
+    title.zh: 文件列表
+    level: 1
+  -
+    id: bt-file-active-style
+    type: class-select
+    slot: sidebar
+    title: Active file
+    title.zh: 当前文件
+    allowEmpty: false
+    default: bt-file-active-fill
+    options:
+      -
+        label: Tinted fill
+        label.zh: 主题色块
+        value: bt-file-active-fill
+      -
+        label: Bold only
+        label.zh: 仅加粗
+        value: bt-file-active-plain
+      -
+        label: Left rule
+        label.zh: 左侧细线
+        value: bt-file-active-line
+  -
+    id: bt-file-shape
+    type: class-select
+    slot: sidebar
+    title: Row corners
+    title.zh: 行圆角
+    allowEmpty: false
+    default: bt-file-shape-rounded
+    options:
+      -
+        label: Square
+        label.zh: 直角
+        value: bt-file-shape-square
+      -
+        label: Rounded
+        label.zh: 圆角
+        value: bt-file-shape-rounded
+      -
+        label: Pill
+        label.zh: 胶囊
+        value: bt-file-shape-pill
+  -
+    id: bt-folder-colorful
+    type: class-toggle
+    slot: sidebar
+    title: Colorful folders
+    title.zh: 彩色文件夹
+    default: false
+  -
+    id: bt-folder-color-style
+    type: class-select
+    slot: sidebar
+    title: Colour style
+    title.zh: 彩色化类型
+    allowEmpty: false
+    default: bt-folder-style-border
+    options:
+      -
+        label: Border (left tone bar)
+        label.zh: 边框（左侧色条）
+        value: bt-folder-style-border
+      -
+        label: Tab-liked block
+        label.zh: 标签块
+        value: bt-folder-style-tab
+      -
+        label: Folder block
+        label.zh: 文件夹块
+        value: bt-folder-style-block
+  -
+    id: bt-file-card-rows
+    type: class-toggle
+    slot: sidebar
+    title: Card-style rows
+    title.zh: 卡片式文件行
+    default: false
+  -
+    id: bt-file-type-icons
+    type: class-toggle
+    slot: sidebar
+    title: File type icons
+    title.zh: 文件类型图标
+    default: false
+  -
+    id: bt-ui-folder-heading
+    type: heading
+    slot: sidebar
+    title: Folders
+    title.zh: 文件夹
+    level: 1
+  -
+    id: bt-folder-chevron
+    type: class-toggle
+    slot: sidebar
+    title: Collapse icon
+    title.zh: 折叠图标
+    default: true
+  -
+    id: bt-folder-icon-style
+    type: class-select
+    slot: sidebar
+    title: Folder icon
+    title.zh: 文件夹图标样式
+    allowEmpty: false
+    default: bt-folder-icon-folder
+    options:
+      -
+        label: Folder icon
+        label.zh: 文件夹图标
+        value: bt-folder-icon-folder
+      -
+        label: Collapse chevron
+        label.zh: 折叠图标
+        value: bt-folder-icon-chevron
+      -
+        label: No icon
+        label.zh: 无图标
+        value: bt-folder-icon-none
+  -
+    id: bt-folder-dot
+    type: class-toggle
+    slot: sidebar
+    title: Folder dot
+    title.zh: 文件夹圆点
+    default: false
+*/
+
+.sidebar { background: var(--bt-sidebar, var(--btf-bt-sidebar)); }
+
+.sidebar {
+  background-image: var(--bt-sidebar-image, var(--btf-bt-sidebar-image));
+  background-position: center;
+  background-size: cover;
+}
+
+/* ================= Interface details（文件列表 / 标签 / Callout 变体） =================
+   上游这些选项改的是 Obsidian 的 workspace/leaf/callout DOM；Morz 的结构不同，
+   这里用 Morz 自己的 .file-tree / .md-tag / .md-alert 类重写，只保留用户看得见
+   的效果。设置由 @settings 里的 class / variable 写入 body。 */
+
+/* 文件列表：当前文件用主题色块，hover 用更浅的主题色。
+   行高由虚拟列表固定，所以只改颜色/圆角，不碰 padding / 行高。 */
+body { --bt-file-radius: 8px; }
+
+body.bt-file-shape-square { --bt-file-radius: 0px; }
+
+body.bt-file-shape-rounded { --bt-file-radius: 8px; }
+
+body.bt-file-shape-pill { --bt-file-radius: 999px; }
+
+#morz .file-tree .tree-row { border-radius: var(--bt-file-radius); }
+
+#morz .file-tree .tree-row:hover { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
+
+#morz .file-tree .tree-row.active {
+  background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
+  color: var(--bt-text, var(--btf-bt-text));
+}
+
+#morz .file-tree .tree-row.active:hover {
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 16%, transparent);
+}
+
+/* 圆角/胶囊：背景画到内缩的伪元素上，避免色块顶满整行、胶囊两端贴边。
+   卡片式（card-rows）已有自己的 ::before，排除；只加粗/细线模式也不画块。 */
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row {
+  background: transparent !important;
+}
+
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row::before {
+  content: ""; position: absolute; z-index: 0; inset: 2px 4px;
+  border-radius: var(--bt-file-radius); background: transparent; pointer-events: none;
+}
+
+body.bt-file-shape-pill:not(.bt-file-card-rows) #morz .file-tree .tree-row::before { inset: 3px 6px; }
+
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:hover::before { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
+
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before { background: var(--bt-accent-soft, var(--btf-bt-accent-soft)); }
+
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active:hover::before { background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 16%, transparent); }
+
+body.bt-file-active-plain:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before,
+body.bt-file-active-line:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before { background: transparent; }
+
+body.bt-file-active-plain #morz .file-tree .tree-row.active {
+  background: transparent;
+  color: var(--bt-text, var(--btf-bt-text));
+  font-weight: 600;
+}
+
+body.bt-file-active-line #morz .file-tree .tree-row.active {
+  background: transparent;
+  color: var(--bt-text, var(--btf-bt-text));
+  font-weight: 600;
+}
+
+/* 细线贴着文件内容的缩进，而不是整行的最左边缘（否则会落在侧栏外沿）。 */
+body.bt-file-active-line #morz .file-tree .tree-row.active::after {
+  content: ""; position: absolute; z-index: 1; top: 4px; bottom: 4px;
+  left: calc(var(--tree-indent, 8px) - 6px);
+  width: 3px; border-radius: 2px;
+  background: var(--bt-accent, var(--btf-bt-accent)); pointer-events: none;
+}
+
+/* 卡片式行：用伪元素在固定行高内缩进 2px，不动虚拟列表的 27px 行高。 */
+body.bt-file-card-rows #morz .file-tree .tree-row { background: transparent !important; }
+
+body.bt-file-card-rows #morz .file-tree .tree-row::before {
+  content: ""; position: absolute; inset: 2px 1px; z-index: 0;
+  border-radius: var(--bt-file-radius);
+  background: color-mix(in srgb, var(--bt-text, var(--btf-bt-text)) 2.5%, transparent);
+  pointer-events: none;
+}
+
+body.bt-file-card-rows #morz .file-tree .tree-row:hover::before {
+  background: var(--bt-accent-softer, var(--btf-bt-accent-softer));
+}
+
+body.bt-file-card-rows #morz .file-tree .tree-row.active::before {
+  background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
+}
+
+body.bt-file-card-rows #morz .file-tree .tree-row > * { position: relative; z-index: 1; }
+
+/* 文件类型图标：默认保留旧行为（只有图片/PDF 有图标），开关打开后 Markdown、
+   代码、音视频、数据文件和压缩包也显示各自图标；槽位宽度不变，名字不位移。 */
+#morz .file-tree .tree-file-slot {
+  display: inline-flex; flex: none; width: 15px; align-items: center; justify-content: center;
+}
+
+#morz .file-tree .tree-file-icon { display: none; flex: none; }
+
+#morz .file-tree .tree-file-icon.is-attachment { display: inline-flex; }
+
+#morz .file-tree .tree-file-icon.is-attachment + .tree-icon-spacer { display: none; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon { display: inline-flex; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon + .tree-icon-spacer { display: none; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="note"] { color: var(--bt-accent, var(--btf-bt-accent)); }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="image"] { color: #4f9b68; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="pdf"] { color: #d05b5b; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="audio"] { color: #a77ad8; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="video"] { color: #d98a3a; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="code"] { color: #4b9fd5; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="data"] { color: #43a39a; }
+
+body.bt-file-type-icons #morz .file-tree .tree-file-icon[data-file-kind="archive"] { color: #b08a5a; }
+
+/* 彩色文件夹：按名称首字符取色，左侧色条画在缩进处；文件名跟着着色。 */
+body.bt-folder-colorful #morz .file-tree .tree-dir {
+  --bt-folder-here: var(--bt-folder-0, var(--btf-bt-folder-0));
+  /* 色条贴在行最左缘，和文件夹图标/名称一起构成“彩色文件夹”的块。 */
+  box-shadow: inset 3px 0 0 var(--bt-folder-here);
+}
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="1"] { --bt-folder-here: var(--bt-folder-1, var(--btf-bt-folder-1)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="2"] { --bt-folder-here: var(--bt-folder-2, var(--btf-bt-folder-2)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="3"] { --bt-folder-here: var(--bt-folder-3, var(--btf-bt-folder-3)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="4"] { --bt-folder-here: var(--bt-folder-4, var(--btf-bt-folder-4)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="5"] { --bt-folder-here: var(--bt-folder-5, var(--btf-bt-folder-5)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="6"] { --bt-folder-here: var(--bt-folder-6, var(--btf-bt-folder-6)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="7"] { --bt-folder-here: var(--bt-folder-7, var(--btf-bt-folder-7)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="8"] { --bt-folder-here: var(--bt-folder-8, var(--btf-bt-folder-8)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="9"] { --bt-folder-here: var(--bt-folder-9, var(--btf-bt-folder-9)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="10"] { --bt-folder-here: var(--bt-folder-10, var(--btf-bt-folder-10)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir[data-folder-tone="11"] { --bt-folder-here: var(--bt-folder-11, var(--btf-bt-folder-11)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir .tree-name {
+  color: color-mix(in srgb, var(--bt-folder-here) 78%, var(--bt-text, var(--btf-bt-text)));
+  font-weight: 600;
+}
+
+body.bt-folder-colorful #morz .file-tree .tree-dir > .tree-dir-icon {
+  color: var(--bt-folder-here);
+  opacity: .85;
+}
+
+body.bt-folder-colorful #morz .file-tree .tree-dir:hover {
+  background: color-mix(in srgb, var(--bt-folder-here) 12%, transparent);
+}
+
+body.bt-folder-colorful #morz .file-tree .tree-dir.selected {
+  background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
+}
+
+/* 层级引导线跟随所在文件夹的色调：Morz 在行上输出 data-parent-tone（最近父文件夹）。
+   整行共用一个颜色（不再按层分色），和左侧彩色文件夹条保持一致。 */
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="0"] { --tree-guide-color: var(--bt-folder-0, var(--btf-bt-folder-0)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="1"] { --tree-guide-color: var(--bt-folder-1, var(--btf-bt-folder-1)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="2"] { --tree-guide-color: var(--bt-folder-2, var(--btf-bt-folder-2)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="3"] { --tree-guide-color: var(--bt-folder-3, var(--btf-bt-folder-3)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="4"] { --tree-guide-color: var(--bt-folder-4, var(--btf-bt-folder-4)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="5"] { --tree-guide-color: var(--bt-folder-5, var(--btf-bt-folder-5)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="6"] { --tree-guide-color: var(--bt-folder-6, var(--btf-bt-folder-6)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="7"] { --tree-guide-color: var(--bt-folder-7, var(--btf-bt-folder-7)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="8"] { --tree-guide-color: var(--bt-folder-8, var(--btf-bt-folder-8)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="9"] { --tree-guide-color: var(--bt-folder-9, var(--btf-bt-folder-9)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="10"] { --tree-guide-color: var(--bt-folder-10, var(--btf-bt-folder-10)); }
+
+body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="11"] { --tree-guide-color: var(--bt-folder-11, var(--btf-bt-folder-11)); }
+
+/* ================= 文件夹细节 / 列表 / 标题 / 中文版式 / 分割线 / 勾选框 =================
+   全部只改颜色、伪元素和背景，不改虚拟列表行高与文档内容。 */
+
+/* 彩色文件夹的两种形态：左侧色条（border）或整行标签块（tab-liked）。
+   标签块用 ::before 在固定行高内上下各留 2px，形成块之间的呼吸位，不改变虚拟列表几何。 */
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir::before {
+  content: ""; position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 0; right: 0;
+  border-radius: var(--bt-file-radius);
+  background: color-mix(in srgb, var(--bt-folder-here) 10%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--bt-folder-here) 26%, transparent),
+    inset 3px 0 0 var(--bt-folder-here);
+  pointer-events: none;
+}
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir:hover::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
+}
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir.selected::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
+}
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir > * {
+  position: relative; z-index: 1;
+}
+
+/* 第三种：文件夹块。整行浅色填充 + 圆角，不加左侧色条/描边，和行圆角设置搭配。 */
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .tree-dir {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .tree-dir::before {
+  content: ""; position: absolute; z-index: 0; inset: 2px 1px !important;
+  border-radius: var(--bt-file-radius);
+  background: color-mix(in srgb, var(--bt-folder-here) 13%, transparent) !important;
+  pointer-events: none;
+}
+
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .tree-dir:hover::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 19%, transparent) !important;
+}
+
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .tree-dir.selected::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 20%, transparent) !important;
+}
+
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .tree-dir > * {
+  position: relative; z-index: 1;
+}
+
+/* 文件夹图标：用折叠箭头、文件夹轮廓，或都不显示。 */
+body.bt-folder-icon-chevron #morz .file-tree .tree-dir > :is(.icon, .tree-dir-icon),
+body.bt-folder-icon-none #morz .file-tree .tree-dir > :is(.icon, .tree-dir-icon) { display: none; }
+
+body.bt-folder-icon-chevron #morz .file-tree .tree-dir .tree-twisty { opacity: .75; }
+
+body.bt-folder-icon-none #morz .file-tree .tree-dir .tree-twisty { opacity: .5; }
+
+/* 文件夹圆点：放在行尾（在 ⋯ 按钮左侧），像参考图一样用色点标色。 */
+body.bt-folder-dot #morz .file-tree .tree-dir::after {
+  content: ""; position: absolute; z-index: 1;
+  right: 28px; top: 50%; width: 7px; height: 7px;
+  margin-top: -3.5px; border-radius: 50%;
+  background: var(--bt-folder-here, var(--bt-accent, var(--btf-bt-accent)));
+  pointer-events: none;
+}
+
+body:not(.bt-folder-chevron) #morz .file-tree .tree-dir .tree-twisty { visibility: hidden; }
+
+
+/* ================= 手机文件列表「文件树」模式（.mtree.file-tree 复用桌面树钩子） =================
+   mobileNotes.ts 给行同时挂 .tree-row/.tree-dir/.tree-file、data-folder-tone / data-parent-tone /
+   data-depth、.tree-name / .tree-dir-icon / .tree-file-icon，所以彩色文件夹、文件夹样式、
+   文件类型图标与层级导线沿用上面的规则；这里只补手机状态类（is-active / is-current / mtree-chevron）。 */
+#morz .file-tree .mtree-file.is-active {
+  background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
+  color: var(--bt-text, var(--btf-bt-text));
+}
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .mtree-file.is-active::before {
+  background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
+}
+body.bt-file-active-plain:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .mtree-file.is-active::before,
+body.bt-file-active-line:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .mtree-file.is-active::before {
+  background: transparent;
+}
+body.bt-file-active-plain #morz .file-tree .mtree-file.is-active {
+  background: transparent;
+  color: var(--bt-text, var(--btf-bt-text));
+  font-weight: 600;
+}
+body.bt-file-active-line #morz .file-tree .mtree-file.is-active {
+  background: transparent;
+  color: var(--bt-text, var(--btf-bt-text));
+  font-weight: 600;
+}
+body.bt-file-active-line #morz .file-tree .mtree-file.is-active::after {
+  content: ""; position: absolute; z-index: 1; top: 8px; bottom: 8px;
+  left: calc(10px + min(calc(var(--mtree-depth, 0) * 16px), 128px));
+  width: 3px; border-radius: 2px;
+  background: var(--bt-accent, var(--btf-bt-accent)); pointer-events: none;
+}
+body.bt-file-card-rows #morz .file-tree .mtree-file.is-active::before {
+  background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
+}
+body.bt-folder-colorful #morz .file-tree .mtree-folder.is-current {
+  background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
+}
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .mtree-folder.is-current::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 16%, transparent);
+}
+body.bt-folder-colorful.bt-folder-style-block #morz .file-tree .mtree-folder.is-current::before {
+  background: color-mix(in srgb, var(--bt-folder-here) 20%, transparent) !important;
+}
+body.bt-folder-icon-chevron #morz .file-tree .tree-dir .mtree-chevron { opacity: .75; }
+body.bt-folder-icon-none #morz .file-tree .tree-dir .mtree-chevron { opacity: .5; }
+body:not(.bt-folder-chevron) #morz .file-tree .tree-dir .mtree-chevron { visibility: hidden; }
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+
+#morz .file-tree .tree-row.active:hover {
+    background: rgba(70, 142, 235, 0.16);
+  }
+
+body.bt-file-card-rows #morz .file-tree .tree-row::before {
+    background: rgba(27, 36, 48, 0.03);
+  }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir .tree-name {
+    color: var(--bt-text, var(--btf-bt-text));
+  }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir:hover {
+    background: rgba(70, 142, 235, 0.12);
+  }
+
+body.bt-folder-colorful #morz .file-tree .tree-dir.selected {
+    background: rgba(70, 142, 235, 0.16);
+  }
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir::before {
+    background: rgba(70, 142, 235, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(70, 142, 235, 0.26),
+    inset 3px 0 0 var(--bt-folder-here);
+  }
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir:hover::before {
+    background: rgba(70, 142, 235, 0.16);
+  }
+
+body.bt-folder-colorful.bt-folder-style-tab #morz .file-tree .tree-dir.selected::before {
+    background: rgba(70, 142, 235, 0.16);
+  }
+}

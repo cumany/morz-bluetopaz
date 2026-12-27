@@ -1,0 +1,7 @@
+/* Blue Topaz — statusbar dark patch. */
+
+:root {
+  --btf-bt-sidebar: #151515;
+  --btf-bt-border: #343434;
+  --btf-bt-muted: #8a8a8a;
+}

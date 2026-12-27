@@ -1,0 +1,10 @@
+/* Blue Topaz for Morz — titlebar: 标题栏与标签栏外观。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-sidebar: #f4f7fb;
+  --btf-bt-border: #dbe4ee;
+}
+
+/* Chrome: a calm blue-tinted frame around the writing surface. */
+.titlebar { background: var(--bt-sidebar, var(--btf-bt-sidebar)); border-bottom: 1px solid var(--bt-border, var(--btf-bt-border)); }

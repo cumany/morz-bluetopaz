@@ -1,0 +1,16 @@
+/* Blue Topaz — misc dark patch. */
+
+:root {
+  --btf-bt-accent-strong: #5aa7e8;
+  --btf-bt-accent: #2d82cc;
+  --btf-bt-border: #343434;
+  --btf-bt-muted: #8a8a8a;
+  --btf-bt-bg-soft: #1b1b1b;
+  --btf-bt-mark: #5c5a3a;
+  --btf-bt-accent-softer: rgba(45, 130, 204, 0.09);
+  --btf-bt-text: #c6c6c6;
+}
+
+:root {
+  --bt-mark: #5c5a3a;
+}

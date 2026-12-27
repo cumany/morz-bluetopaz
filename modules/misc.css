@@ -1,0 +1,209 @@
+/* Blue Topaz for Morz — misc: 其他元素：链接、强调、高亮、kbd、分隔线、标签。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-accent-strong: #2d82cc;
+  --btf-bt-accent: #468eeb;
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-muted: #6f7c8c;
+  --btf-bt-bg-soft: #f7f9fc;
+  --btf-bt-mark: #fff1a8;
+  --btf-bt-accent-softer: rgba(70, 142, 235, 0.055);
+  --btf-bt-text: #1b2430;
+}
+
+/* @settings
+name: Blue Topaz · Other elements
+id: morz-blue-topaz-misc
+settings:
+  -
+    id: bt-ui-divider-heading
+    type: heading
+    slot: misc
+    title: Divider
+    title.zh: 分隔线
+    level: 1
+  -
+    id: bt-hr-style
+    type: class-select
+    slot: misc
+    title: Divider style
+    title.zh: 分割线样式
+    allowEmpty: false
+    default: bt-hr-solid
+    options:
+      -
+        label: Default
+        label.zh: 默认
+        value: bt-hr-solid
+      -
+        label: Dashed
+        label.zh: 虚线
+        value: bt-hr-dashed
+      -
+        label: Dotted
+        label.zh: 点线
+        value: bt-hr-dotted
+      -
+        label: Thick
+        label.zh: 粗线
+        value: bt-hr-thick
+      -
+        label: Gradient
+        label.zh: 渐变
+        value: bt-hr-gradient
+  -
+    id: bt-ui-tags-heading
+    type: heading
+    slot: misc
+    title: Tags
+    title.zh: 标签
+    level: 1
+  -
+    id: bt-tag-style
+    type: class-select
+    slot: misc
+    title: Tag style
+    title.zh: 标签样式
+    allowEmpty: false
+    default: bt-tag-default
+    options:
+      -
+        label: Filled
+        label.zh: 实心
+        value: bt-tag-default
+      -
+        label: Outlined
+        label.zh: 描边
+        value: bt-tag-outlined
+      -
+        label: Clear
+        label.zh: 无底色
+        value: bt-tag-clear
+
+*/
+
+:root {
+  --bt-mark: #fff1a8;
+  --link-color: var(--bt-accent-strong, var(--btf-bt-accent-strong));
+  --tag-color: var(--bt-accent, var(--btf-bt-accent));
+  --hr-color: var(--bt-border, var(--btf-bt-border));
+  --md-char-color: #93a4b8;
+  --meta-content-color: var(--bt-muted, var(--btf-bt-muted));
+  --meta-block-bg: var(--bt-bg-soft, var(--btf-bt-bg-soft));
+  --mark-bg-color: var(--bt-mark, var(--btf-bt-mark));
+  --kbd-bg: var(--bt-bg-soft, var(--btf-bt-bg-soft));
+  --kbd-border: var(--bt-border, var(--btf-bt-border));
+}
+
+#write .cm-line .md-link { color: var(--bt-accent-strong, var(--btf-bt-accent-strong)); border-bottom-color: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 32%, transparent); }
+
+#write .cm-line .md-tag { color: var(--bt-accent, var(--btf-bt-accent)); }
+
+/* 高亮颜色优先：`.md-mark-red` 等在元素上写 --mark-bg-color；
+   只有没有颜色类时才回退 BT 的主题黄。 */
+#write .cm-line .md-mark { background: var(--mark-bg-color, var(--bt-mark, var(--btf-bt-mark))); }
+
+#write a { color: var(--bt-accent-strong, var(--btf-bt-accent-strong)); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 32%, transparent); }
+
+#write a:hover { border-bottom-color: var(--bt-accent, var(--btf-bt-accent)); background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
+
+#write strong { color: var(--bt-text, var(--btf-bt-text)); font-weight: 650; }
+
+#write em { color: inherit; }
+
+/* A topaz hairline between sections. */
+#write hr { height: 2px; border: 0; background: linear-gradient(90deg, transparent, var(--bt-accent, var(--btf-bt-accent)), transparent); }
+
+#write mark { background: var(--mark-bg-color, var(--bt-mark, var(--btf-bt-mark))); border-radius: 3px; }
+
+#write kbd { background: var(--bt-bg-soft, var(--btf-bt-bg-soft)); border-color: var(--bt-border, var(--btf-bt-border)); }
+
+.md-live .md-tag { border: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 20%, transparent); }
+
+/* Tags as quiet topaz pills. */
+#write .md-tag, .md-live .md-tag {
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  background: var(--bt-accent-softer, var(--btf-bt-accent-softer));
+  border: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 18%, transparent);
+}
+
+/* 标签：描边 / 去底色。形状仍由基础 .md-tag 的 pill 决定。 */
+body.bt-tag-outlined #write .md-tag {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+body.bt-tag-clear #write .md-tag {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.prefs-theme-preview-tag { color: var(--bt-accent, var(--btf-bt-accent)); }
+
+body.bt-tag-outlined .prefs-theme-preview-tag {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 45%, transparent);
+}
+
+body.bt-tag-clear .prefs-theme-preview-tag { background: transparent; padding-left: 0; padding-right: 0; }
+
+/* 分割线。 */
+body.bt-hr-dashed #write .md-hr-widget { border-top-style: dashed; }
+
+body.bt-hr-dotted #write .md-hr-widget { border-top-style: dotted; border-top-width: 2px; }
+
+body.bt-hr-thick #write .md-hr-widget {
+  border-top-width: 3px;
+  border-top-color: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 55%, var(--bt-border, var(--btf-bt-border)));
+  border-radius: 2px;
+}
+
+body.bt-hr-gradient #write .md-hr-widget {
+  border-top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bt-accent, var(--btf-bt-accent)), transparent);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+
+#write .cm-line .md-link {
+    border-bottom-color: rgba(70, 142, 235, 0.32);
+  }
+
+#write a {
+    border-bottom: 1px solid rgba(94, 234, 212, 0.35);
+  }
+
+.md-live .md-tag {
+    border: 1px solid rgba(70, 142, 235, 0.20);
+  }
+
+#write .md-tag, .md-live .md-tag {
+    border: 1px solid rgba(70, 142, 235, 0.18);
+  }
+
+body.bt-tag-outlined #write .md-tag {
+    box-shadow: inset 0 0 0 1px rgba(70, 142, 235, 0.45);
+  }
+
+body.bt-hr-thick #write .md-hr-widget {
+    border-top-color: var(--bt-accent, var(--btf-bt-accent));
+  }
+}
+
+/* 预览：标签药丸跟随标签样式 */
+.prefs-theme-preview-tag {
+  padding: .05em .5em; border-radius: 999px;
+  background: var(--bt-accent-softer, var(--btf-bt-accent-softer));
+  border: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 18%, transparent);
+  color: var(--bt-accent, var(--btf-bt-accent));
+}
+body.bt-tag-outlined .prefs-theme-preview-tag {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+body.bt-tag-clear .prefs-theme-preview-tag {
+  background: transparent; padding-left: 0; padding-right: 0;
+}

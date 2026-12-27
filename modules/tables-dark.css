@@ -1,0 +1,14 @@
+/* Blue Topaz — tables dark patch. */
+
+:root {
+  --btf-bt-border: #343434;
+  --btf-bt-table-stripe: #1d1d1d;
+  --btf-bt-table-head: rgba(45, 130, 204, 0.15);
+  --btf-bt-radius: 8px;
+  --btf-bt-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  --bt-table-head: rgba(45, 130, 204, 0.15);
+  --bt-table-stripe: #1d1d1d;
+}

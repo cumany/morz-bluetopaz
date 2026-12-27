@@ -1,0 +1,394 @@
+/* Blue Topaz for Morz — quote: 引用、Callout 类型色与引用/提示块样式。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-accent: #468eeb;
+  --btf-bt-quote-text: #4b5a6b;
+  --btf-bt-quote-bg: rgba(70, 142, 235, 0.06);
+  --btf-bt-radius: 8px;
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-alert-tint: 7%;
+  --btf-bt-alert-note: #448aff;
+  --btf-bt-alert-abstract: #00b0ff;
+  --btf-bt-alert-info: #00b8d4;
+  --btf-bt-alert-todo: #00b8d4;
+  --btf-bt-alert-tip: #00bfa5;
+  --btf-bt-alert-success: #00c853;
+  --btf-bt-alert-question: #64dd17;
+  --btf-bt-alert-warning: #ff9100;
+  --btf-bt-alert-failure: #ff5252;
+  --btf-bt-alert-danger: #ff1744;
+  --btf-bt-alert-bug: #f50057;
+  --btf-bt-alert-example: #7c4dff;
+  --btf-bt-alert-quote: #9e9e9e;
+  --btf-bt-alert-important: #8957e5;
+  --btf-bt-alert-caution: #da3633;
+}
+
+/* @settings
+name: Blue Topaz · Quotes & callouts
+id: morz-blue-topaz-quote
+settings:
+  -
+    id: bt-ui-callout-heading
+    type: heading
+    slot: quote
+    title: Callouts
+    title.zh: Callout
+    level: 1
+  -
+    id: bt-callout-style
+    type: class-select
+    slot: quote
+    title: Callout style
+    title.zh: Callout 样式
+    allowEmpty: false
+    default: bt-callout-default
+    options:
+      -
+        label: Default (tinted card)
+        label.zh: 默认（浅色卡片）
+        value: bt-callout-default
+      -
+        label: Traditional (flat body)
+        label.zh: 传统（正文透明）
+        value: bt-callout-traditional
+      -
+        label: Border (strong left rule)
+        label.zh: 边框（左侧粗线）
+        value: bt-callout-border
+  -
+    id: bt-alert-tint
+    type: variable-number-slider
+    slot: quote
+    title: Background tint
+    title.zh: 背景浓度
+    default: 7
+    min: 0
+    max: 20
+    step: 1
+    format: '%'
+  -
+    id: bt-callout-radius
+    type: variable-number-slider
+    slot: quote
+    title: Corner radius
+    title.zh: 圆角
+    default: 8
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  -
+    id: bt-ui-quote-heading
+    type: heading
+    slot: quote
+    title: Quotes
+    title.zh: 引用框
+    level: 1
+  -
+    id: bt-quote-style
+    type: class-select
+    slot: quote
+    title: Quote style
+    title.zh: 引用框样式
+    allowEmpty: false
+    default: bt-quote-default
+    options:
+      -
+        label: Soft tint
+        label.zh: 柔和底色（默认）
+        value: bt-quote-default
+      -
+        label: Hairline
+        label.zh: 发丝描边
+        value: bt-quote-outline
+      -
+        label: Gradient rule
+        label.zh: 渐变侧线
+        value: bt-quote-border-left
+      -
+        label: Bracket
+        label.zh: 上下细线
+        value: bt-quote-bracket
+      -
+        label: Quotation mark
+        label.zh: 引号
+        value: bt-quote-mark
+*/
+
+:root {
+  --bt-quote-bg: rgba(70, 142, 235, 0.06);
+  --bt-quote-text: #4b5a6b;
+  --bt-alert-note: #448aff;
+  --bt-alert-abstract: #00b0ff;
+  --bt-alert-info: #00b8d4;
+  --bt-alert-todo: #00b8d4;
+  --bt-alert-tip: #00bfa5;
+  --bt-alert-success: #00c853;
+  --bt-alert-question: #64dd17;
+  --bt-alert-warning: #ff9100;
+  --bt-alert-failure: #ff5252;
+  --bt-alert-danger: #ff1744;
+  --bt-alert-bug: #f50057;
+  --bt-alert-example: #7c4dff;
+  --bt-alert-quote: #9e9e9e;
+  --bt-alert-important: #8957e5;
+  --bt-alert-caution: #da3633;
+  --bt-alert-tint: 7%;
+  --blockquote-border: var(--bt-accent, var(--btf-bt-accent));
+  --blockquote-color: var(--bt-quote-text, var(--btf-bt-quote-text));
+}
+
+#write :is(.cm-line, .md-table-wrap).md-quote { background: var(--bt-quote-bg, var(--btf-bt-quote-bg)); border-left-color: var(--bt-accent, var(--btf-bt-accent)); color: var(--bt-quote-text, var(--btf-bt-quote-text)); }
+
+#write .cm-line.md-quote.md-quote-first { border-radius: var(--bt-radius, var(--btf-bt-radius)) var(--bt-radius, var(--btf-bt-radius)) 0 0; }
+
+#write .cm-line.md-quote.md-quote-last { border-radius: 0 0 var(--bt-radius, var(--btf-bt-radius)) var(--bt-radius, var(--btf-bt-radius)); }
+
+#write .cm-line.md-quote.md-quote-first.md-quote-last { border-radius: var(--bt-radius, var(--btf-bt-radius)); }
+
+#write .cm-line.md-quote:not(.md-quote-first):not(.md-quote-last) { border-radius: 0; }
+
+/* Quotes: tinted card with the topaz edge. */
+#write blockquote {
+  background: var(--bt-quote-bg, var(--btf-bt-quote-bg));
+  border-left: 3px solid var(--bt-accent, var(--btf-bt-accent));
+  border-radius: var(--bt-radius, var(--btf-bt-radius));
+  color: var(--bt-quote-text, var(--btf-bt-quote-text));
+  padding: 0.2em 1em;
+}
+
+.md-live .md-quote {
+  background: var(--bt-quote-bg, var(--btf-bt-quote-bg));
+  border-left-color: var(--bt-accent, var(--btf-bt-accent));
+  color: var(--bt-quote-text, var(--btf-bt-quote-text));
+}
+
+.md-live .md-quote.md-quote-first { border-radius: var(--bt-radius, var(--btf-bt-radius)) var(--bt-radius, var(--btf-bt-radius)) 0 0; }
+
+.md-live .md-quote.md-quote-last { border-radius: 0 0 var(--bt-radius, var(--btf-bt-radius)) var(--bt-radius, var(--btf-bt-radius)); }
+
+.md-live .md-quote.md-quote-first.md-quote-last { border-radius: var(--bt-radius, var(--btf-bt-radius)); }
+
+.md-live .md-quote:not(.md-quote-first):not(.md-quote-last) { border-radius: 0; }
+
+/* Quote styles (Settings → Quotes). Callouts share .md-quote, so every style
+   excludes .md-alert. All five are built from the topaz accent, a hairline and
+   generous radii; no heavy borders or chat-bubble shapes. */
+body.bt-quote-default #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 6%, transparent);
+  border: 0;
+  border-radius: 0;
+}
+
+body.bt-quote-default #write .cm-line.md-quote-first:not(.md-alert) { border-radius: 12px 12px 0 0; }
+
+body.bt-quote-default #write .cm-line.md-quote-last:not(.md-alert) { border-radius: 0 0 12px 12px; }
+
+body.bt-quote-default #write .cm-line.md-quote-first.md-quote-last:not(.md-alert) { border-radius: 12px; }
+
+body.bt-quote-outline #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 1.5%, transparent);
+  border: 0 solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 22%, var(--bt-border, var(--btf-bt-border)));
+  border-left-width: 1px;
+  border-right-width: 1px;
+  border-radius: 0;
+}
+
+body.bt-quote-outline #write .cm-line.md-quote-first:not(.md-alert) {
+  border-top-width: 1px;
+  border-radius: 12px 12px 0 0;
+}
+
+body.bt-quote-outline #write .cm-line.md-quote-last:not(.md-alert) {
+  border-bottom-width: 1px;
+  border-radius: 0 0 12px 12px;
+}
+
+body.bt-quote-outline #write .cm-line.md-quote-first.md-quote-last:not(.md-alert) {
+  border-radius: 12px;
+}
+
+body.bt-quote-border-left #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 55%, transparent);
+  border-radius: 0;
+}
+
+body.bt-quote-bracket #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+body.bt-quote-bracket #write .cm-line.md-quote-first:not(.md-alert) {
+  border-top: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 28%, var(--bt-border, var(--btf-bt-border)));
+}
+
+body.bt-quote-bracket #write .cm-line.md-quote-last:not(.md-alert) {
+  border-bottom: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 28%, var(--bt-border, var(--btf-bt-border)));
+}
+
+body.bt-quote-mark #write .cm-line.md-quote-1:not(.md-alert) {
+  background: transparent;
+  border-left-width: 0;
+  padding-left: 2.6em;
+}
+
+body.bt-quote-mark #write .cm-line.md-quote-first.md-quote-1:not(.md-alert) {
+  position: relative;
+}
+
+body.bt-quote-mark #write .cm-line.md-quote-first.md-quote-1:not(.md-alert)::before {
+  content: "“";
+  position: absolute;
+  left: .35em;
+  top: -.15em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 48%, transparent);
+  pointer-events: none;
+}
+
+#write blockquote { line-height: 1.75; }
+
+/* Callout：默认沿用官方 tint 卡片；传统/边框样式由 bt-callout-style 选择后生效。 */
+body {
+  --md-alert-tint: var(--bt-alert-tint, var(--btf-bt-alert-tint));
+  --md-alert-radius: var(--bt-callout-radius, var(--bt-radius, var(--btf-bt-radius)));
+}
+
+/* 类型色统一走 --bt-alert-*：设置页里的 15 个颜色旋钮要能在实时预览里看到效果，
+   否则只有设置页的示意块和导出会变，用户会以为设置无效。 */
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-note { --md-alert-color: var(--bt-alert-note, var(--btf-bt-alert-note)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-abstract { --md-alert-color: var(--bt-alert-abstract, var(--btf-bt-alert-abstract)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-info { --md-alert-color: var(--bt-alert-info, var(--btf-bt-alert-info)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-todo { --md-alert-color: var(--bt-alert-todo, var(--btf-bt-alert-todo)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-tip { --md-alert-color: var(--bt-alert-tip, var(--btf-bt-alert-tip)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-success { --md-alert-color: var(--bt-alert-success, var(--btf-bt-alert-success)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-question { --md-alert-color: var(--bt-alert-question, var(--btf-bt-alert-question)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-warning { --md-alert-color: var(--bt-alert-warning, var(--btf-bt-alert-warning)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-failure { --md-alert-color: var(--bt-alert-failure, var(--btf-bt-alert-failure)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-danger { --md-alert-color: var(--bt-alert-danger, var(--btf-bt-alert-danger)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-bug { --md-alert-color: var(--bt-alert-bug, var(--btf-bt-alert-bug)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-example { --md-alert-color: var(--bt-alert-example, var(--btf-bt-alert-example)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-quote { --md-alert-color: var(--bt-alert-quote, var(--btf-bt-alert-quote)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-important { --md-alert-color: var(--bt-alert-important, var(--btf-bt-alert-important)); }
+
+.md-live #write :is(.cm-line, .md-table-wrap).md-alert-caution { --md-alert-color: var(--bt-alert-caution, var(--btf-bt-alert-caution)); }
+
+/* Callout 变体：默认圆角由 --md-alert-radius 统一处理，这里只保留传统/边框两种。 */
+/* 传统：正文透明，只有标题行着色；左侧保留一条淡色引导线。 */
+body.bt-callout-traditional #write :is(.cm-line, .md-table-wrap).md-alert {
+  background: transparent;
+  border-left-width: 4px;
+  border-left-color: color-mix(in srgb, var(--md-alert-color) 30%, transparent);
+}
+
+body.bt-callout-traditional #write .cm-line.md-alert.md-quote-first {
+  background: color-mix(in srgb, var(--md-alert-color) calc(var(--bt-alert-tint, 7%) + 8%), transparent);
+}
+
+/* 边框：标题/正文分层更深，左侧实色粗线，圆角收紧。 */
+body.bt-callout-border #write :is(.cm-line, .md-table-wrap).md-alert {
+  background: color-mix(in srgb, var(--md-alert-color) var(--bt-alert-tint, 7%), transparent);
+  border-left-width: 4px;
+  border-left-color: var(--md-alert-color);
+}
+
+body.bt-callout-border #write .cm-line.md-alert.md-quote-first {
+  background: color-mix(in srgb, var(--md-alert-color) min(calc(var(--bt-alert-tint, 7%) * 3), 45%), transparent);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+
+body.bt-quote-outline #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+    border-color: rgba(70, 142, 235, 0.22);
+  }
+
+body.bt-quote-border-left #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+    border-left-color: rgba(70, 142, 235, 0.55);
+  }
+
+body.bt-quote-bracket #write :is(.cm-line, .md-table-wrap).md-quote:not(.md-alert) {
+    border-top-color: rgba(70, 142, 235, 0.28);
+    border-bottom-color: rgba(70, 142, 235, 0.28);
+  }
+
+body.bt-quote-mark #write .cm-line.md-quote-first.md-quote-1:not(.md-alert)::before {
+    color: rgba(70, 142, 235, 0.48);
+  }
+
+#write :is(.cm-line, .md-table-wrap).md-alert {
+    background: rgba(70, 142, 235, 0.07);
+  }
+
+#write .cm-line.md-alert.md-quote-first {
+    background: rgba(70, 142, 235, 0.12);
+  }
+
+#write .md-table-wrap.md-alert {
+    background: rgba(70, 142, 235, 0.07);
+  }
+
+body.bt-callout-traditional #write :is(.cm-line, .md-table-wrap).md-alert {
+    border-left-color: var(--bt-alert-color);
+  }
+
+body.bt-callout-traditional #write .cm-line.md-alert.md-quote-first {
+    background: rgba(70, 142, 235, 0.15);
+  }
+
+body.bt-callout-border #write :is(.cm-line, .md-table-wrap).md-alert {
+    background: rgba(70, 142, 235, 0.07);
+  }
+
+body.bt-callout-border #write .cm-line.md-alert.md-quote-first {
+    background: rgba(70, 142, 235, 0.21);
+  }
+}
+
+/* 预览：引用框样式（五种选项作用在真实 blockquote 上） */
+body.bt-quote-default .prefs-theme-preview-doc blockquote {
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 6%, transparent);
+  border: 0; border-radius: 12px; color: var(--bt-quote-text, var(--btf-bt-quote-text)); padding: .2em 1em;
+}
+body.bt-quote-outline .prefs-theme-preview-doc blockquote {
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 1.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 22%, var(--bt-border, var(--btf-bt-border)));
+  border-radius: 12px; color: var(--bt-quote-text, var(--btf-bt-quote-text)); padding: .2em 1em;
+}
+body.bt-quote-border-left .prefs-theme-preview-doc blockquote {
+  background: transparent; border: 0; border-left: 3px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 55%, transparent);
+  border-radius: 0; color: var(--bt-quote-text, var(--btf-bt-quote-text)); padding: .2em 1em;
+}
+body.bt-quote-bracket .prefs-theme-preview-doc blockquote {
+  background: transparent; border: 0; border-top: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 28%, var(--bt-border, var(--btf-bt-border)));
+  border-bottom: 1px solid color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 28%, var(--bt-border, var(--btf-bt-border)));
+  border-radius: 0; color: var(--bt-quote-text, var(--btf-bt-quote-text)); padding: .2em 1em;
+}
+body.bt-quote-mark .prefs-theme-preview-doc blockquote {
+  position: relative; background: transparent; border-left-width: 0; padding-left: 2.6em; color: var(--bt-quote-text, var(--btf-bt-quote-text));
+}
+body.bt-quote-mark .prefs-theme-preview-doc blockquote::before {
+  content: "“"; position: absolute; left: .35em; top: -.15em;
+  font-family: Georgia, "Times New Roman", serif; font-size: 2.5em; font-weight: 700; line-height: 1;
+  color: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 48%, transparent); pointer-events: none;
+}

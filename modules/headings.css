@@ -1,0 +1,138 @@
+/* Blue Topaz for Morz — headings: 标题：蓝色标题阶梯、H1/H2 角标与下划线、实时标题映射。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-h1: hsl(216, 88%, 26%);
+  --btf-bt-h2: hsl(212, 100%, 33%);
+  --btf-bt-h3: hsl(210, 86%, 39%);
+  --btf-bt-h4: hsl(208, 58%, 49%);
+  --btf-bt-h5: hsl(209, 70%, 62%);
+  --btf-bt-h6: hsl(209, 65%, 72%);
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-heading-line-height: 1.32;
+  --btf-bt-ui-font: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --btf-bt-accent-strong: #2d82cc;
+  --btf-bt-accent: #468eeb;
+}
+
+/* @settings
+name: Blue Topaz · Headings
+id: morz-blue-topaz-headings
+settings:
+  -
+    id: bt-ui-heading-heading
+    type: heading
+    slot: headings
+    title: Headings
+    title.zh: 标题
+    level: 1
+  -
+    id: bt-heading-label
+    type: class-toggle
+    slot: headings
+    title: H1/H2 labels
+    title.zh: 标题前显示 H1/H2
+    default: false
+  -
+    id: bt-heading-underline
+    type: class-toggle
+    slot: headings
+    title: Heading underline
+    title.zh: 标题下划线
+    default: false
+*/
+
+:root {
+  --bt-h1: hsl(216, 88%, 26%);
+  --bt-h2: hsl(212, 100%, 33%);
+  --bt-h3: hsl(210, 86%, 39%);
+  --bt-h4: hsl(208, 58%, 49%);
+  --bt-h5: hsl(209, 70%, 62%);
+  --bt-h6: hsl(209, 65%, 72%);
+  --bt-heading-line-height: 1.32;
+  --h1-color: var(--bt-h1, var(--btf-bt-h1));
+  --h2-color: var(--bt-h2, var(--btf-bt-h2));
+  --h3-color: var(--bt-h3, var(--btf-bt-h3));
+  --h4-color: var(--bt-h4, var(--btf-bt-h4));
+  --h5-color: var(--bt-h5, var(--btf-bt-h5));
+  --h6-color: var(--bt-h6, var(--btf-bt-h6));
+}
+
+/* Headings: Blue Topaz's blue gradient. */
+#write h1 { color: var(--bt-h1, var(--btf-bt-h1)); font-size: 2.05em; font-weight: 700; line-height: 1.25; letter-spacing: -0.018em; margin: 1.2em 0 0.5em; }
+
+#write h2 { color: var(--bt-h2, var(--btf-bt-h2)); font-size: 1.5em; font-weight: 650; line-height: 1.35; margin: 1.55em 0 0.45em; padding-bottom: 0.22em; border-bottom: 1px solid var(--bt-border, var(--btf-bt-border)); }
+
+#write h3 { color: var(--bt-h3, var(--btf-bt-h3)); font-size: 1.22em; font-weight: 600; margin: 1.35em 0 0.35em; }
+
+#write h4 { color: var(--bt-h4, var(--btf-bt-h4)); font-size: 1.06em; font-weight: 600; margin: 1.2em 0 0.3em; }
+
+#write h5 { color: var(--bt-h5, var(--btf-bt-h5)); font-size: 0.98em; font-weight: 600; margin: 1.1em 0 0.25em; }
+
+#write h6 { color: var(--bt-h6, var(--btf-bt-h6)); font-size: 0.92em; font-weight: 600; margin: 1em 0 0.2em; }
+
+/* The adapter inlines theme variables for its own rules (and keeps the #write
+   id in the live selector). These #write + two-class rules beat the adapted
+   rules without !important, so Settings → 自定义 CSS can retheme live. */
+#write .cm-line.md-h1 { color: var(--bt-h1, var(--btf-bt-h1)); }
+
+#write .cm-line.md-h2 { color: var(--bt-h2, var(--btf-bt-h2)); }
+
+#write .cm-line.md-h3 { color: var(--bt-h3, var(--btf-bt-h3)); }
+
+#write .cm-line.md-h4 { color: var(--bt-h4, var(--btf-bt-h4)); }
+
+#write .cm-line.md-h5 { color: var(--bt-h5, var(--btf-bt-h5)); }
+
+#write .cm-line.md-h6 { color: var(--bt-h6, var(--btf-bt-h6)); }
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+  line-height: var(--bt-heading-line-height, var(--btf-bt-heading-line-height));
+  letter-spacing: -0.008em;
+}
+
+#write h1 { letter-spacing: -0.02em; }
+
+/* 标题：可选 H1/H2 角标和下划线；光标所在标题保持源码，不重复贴角标。 */
+body.bt-heading-label #write .cm-line.md-h1:not(.md-heading-active)::before,
+body.bt-heading-label #write .cm-line.md-h2:not(.md-heading-active)::before {
+  display: inline-block; margin-right: .45em; padding: .06em .42em;
+  border-radius: 4px; font-family: var(--bt-ui-font, var(--btf-bt-ui-font)); font-size: 10px;
+  font-weight: 700; letter-spacing: .03em; vertical-align: .55em;
+  color: var(--bt-accent-strong, var(--btf-bt-accent-strong));
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 12%, transparent);
+}
+
+body.bt-heading-label #write .cm-line.md-h1:not(.md-heading-active)::before { content: "H1"; }
+
+body.bt-heading-label #write .cm-line.md-h2:not(.md-heading-active)::before { content: "H2"; }
+
+body.bt-heading-underline #write .cm-line.md-h1,
+body.bt-heading-underline #write .cm-line.md-h2 {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 42%, transparent), transparent 88%);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px;
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+
+body.bt-heading-label #write .cm-line.md-h1:not(.md-heading-active)::before, body.bt-heading-label #write .cm-line.md-h2:not(.md-heading-active)::before {
+    background: rgba(70, 142, 235, 0.12);
+  }
+
+body.bt-heading-underline #write .cm-line.md-h1, body.bt-heading-underline #write .cm-line.md-h2 {
+    background-image: linear-gradient(to right, rgba(70, 142, 235, 0.42), transparent 88%);
+  }
+}
+
+/* 预览：标题角标与下划线（实时规则用 .md-h* 行类，这里补真实标题元素） */
+body.bt-heading-label .prefs-theme-preview-doc h2::before {
+  content: "H2"; display: inline-block; margin-right: .45em; padding: .06em .42em;
+  border-radius: 4px; font-family: var(--bt-ui-font, var(--btf-bt-ui-font)); font-size: 10px;
+  font-weight: 700; letter-spacing: .03em; vertical-align: .55em;
+  color: var(--bt-accent-strong, var(--btf-bt-accent-strong));
+  background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 12%, transparent);
+}
+body.bt-heading-underline .prefs-theme-preview-doc h2 {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 42%, transparent), transparent 88%);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px;
+}

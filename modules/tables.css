@@ -1,0 +1,43 @@
+/* Blue Topaz for Morz — tables: 表格线、表头、斑马纹与圆角卡片。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-border: #dbe4ee;
+  --btf-bt-table-stripe: #f7fafd;
+  --btf-bt-table-head: rgba(70, 142, 235, 0.08);
+  --btf-bt-radius: 8px;
+  --btf-bt-shadow: 0 8px 22px rgba(31, 66, 112, 0.07);
+}
+
+:root {
+  --bt-table-head: rgba(70, 142, 235, 0.08);
+  --bt-table-stripe: #f7fafd;
+  --table-border-color: var(--bt-border, var(--btf-bt-border));
+  --table-stripe-bg: var(--bt-table-stripe, var(--btf-bt-table-stripe));
+  --table-header-bg: var(--bt-table-head, var(--btf-bt-table-head));
+}
+
+/* Tables follow the same card language (export selectors; live uses variables). */
+#write table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--bt-border, var(--btf-bt-border)); border-radius: var(--bt-radius, var(--btf-bt-radius)); overflow: hidden; }
+
+#write .md-table-wrap { border-radius: var(--bt-radius, var(--btf-bt-radius)); }
+
+/* Live preview：圆角改由滚动容器裁剪。表格自身的 overflow:hidden 对单元格背景
+   不可靠，表头方块会盖住圆角，看起来像“缺角”。 */
+.md-live #write .md-table-scroll {
+  border-radius: var(--bt-radius, var(--btf-bt-radius));
+  overflow-y: hidden;
+  box-shadow: var(--bt-shadow, var(--btf-bt-shadow));
+}
+
+.md-live #write .md-table { border-radius: 0; }
+
+#write table th { background: var(--bt-table-head, var(--btf-bt-table-head)); border-color: var(--bt-border, var(--btf-bt-border)); font-weight: 600; }
+
+#write table td { border-color: var(--bt-border, var(--btf-bt-border)); }
+
+#write table tbody tr:nth-child(2n) { background: var(--bt-table-stripe, var(--btf-bt-table-stripe)); }
+
+#write table { line-height: 1.6; }
+
+#write table th, #write table td { padding: 7px 13px; }

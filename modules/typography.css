@@ -1,0 +1,26 @@
+/* Blue Topaz for Morz — typography: 正文排版：字体、字号、行高、段距、行宽。
+   规则与配色来自 Blue Topaz (MIT, whyt-byte / PKMer) 的 Morz 适配版。 */
+
+:root {
+  --btf-bt-font: "Bookerly", "Inter", "Segoe UI", "霞鹜文楷 GB", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --btf-bt-line-height: 1.82;
+}
+
+:root {
+  --bt-font: "Bookerly", "Inter", "Segoe UI", "霞鹜文楷 GB", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --bt-line-height: 1.82;
+  --text-font: var(--bt-font, var(--btf-bt-font));
+  --write-font: var(--bt-font, var(--btf-bt-font));
+  --write-font-size: 16px;
+  --write-line-height: var(--bt-line-height, var(--btf-bt-line-height));
+  --write-max-width: 780px;
+  --write-padding-x: 40px;
+}
+
+#write p { margin: 0 0 1em; }
+
+/* Typography: Blue Topaz's airy body rhythm, with tighter headings and code. */
+/* 段落行只设上下内边距（取上游 blockquote 的节奏，取代旧的「上 0 / 下 1.05em」）。
+   不能用 padding 简写：左右会被一起重置，覆盖引用行（callout 也走 .md-quote）
+   的 padding-left: 15px，标题因此贴边、看着不垂直居中。 */
+.md-live #write .cm-line.md-p { padding-top: 0.5em; padding-bottom: 0.5em; }
