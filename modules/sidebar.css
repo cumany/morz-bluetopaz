@@ -182,57 +182,59 @@ body.bt-file-shape-square { --bt-file-radius: 0px; }
 
 body.bt-file-shape-rounded { --bt-file-radius: 8px; }
 
+/* 独立窗口的列表摘要卡/图片卡（.external-note-card / .external-image-card）复用
+   .tree-row 的交互语义，但不是文件树行：行圆角、胶囊和行底色只作用于真正的树行。 */
 body.bt-file-shape-pill { --bt-file-radius: 999px; }
 
-#morz .file-tree .tree-row { border-radius: var(--bt-file-radius); }
+#morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card) { border-radius: var(--bt-file-radius); }
 
-#morz .file-tree .tree-row:hover { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
+#morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card):hover { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
 
-#morz .file-tree .tree-row.active {
+#morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active {
   background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
   color: var(--bt-text, var(--btf-bt-text));
 }
 
-#morz .file-tree .tree-row.active:hover {
+#morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active:hover {
   background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 16%, transparent);
 }
 
 /* 圆角/胶囊：背景画到内缩的伪元素上，避免色块顶满整行、胶囊两端贴边。
    卡片式（card-rows）已有自己的 ::before，排除；只加粗/细线模式也不画块。 */
-body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row {
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card) {
   background: transparent !important;
 }
 
-body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row::before {
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)::before {
   content: ""; position: absolute; z-index: 0; inset: 2px 4px;
   border-radius: var(--bt-file-radius); background: transparent; pointer-events: none;
 }
 
-body.bt-file-shape-pill:not(.bt-file-card-rows) #morz .file-tree .tree-row::before { inset: 3px 6px; }
+body.bt-file-shape-pill:not(.bt-file-card-rows) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)::before { inset: 3px 6px; }
 
-body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:hover::before { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card):hover::before { background: var(--bt-accent-softer, var(--btf-bt-accent-softer)); }
 
-body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before { background: var(--bt-accent-soft, var(--btf-bt-accent-soft)); }
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active::before { background: var(--bt-accent-soft, var(--btf-bt-accent-soft)); }
 
-body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active:hover::before { background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 16%, transparent); }
+body:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active:hover::before { background: color-mix(in srgb, var(--bt-accent, var(--btf-bt-accent)) 16%, transparent); }
 
-body.bt-file-active-plain:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before,
-body.bt-file-active-line:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row.active::before { background: transparent; }
+body.bt-file-active-plain:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active::before,
+body.bt-file-active-line:not(.bt-file-card-rows):is(.bt-file-shape-rounded, .bt-file-shape-pill) #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active::before { background: transparent; }
 
-body.bt-file-active-plain #morz .file-tree .tree-row.active {
+body.bt-file-active-plain #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active {
   background: transparent;
   color: var(--bt-text, var(--btf-bt-text));
   font-weight: 600;
 }
 
-body.bt-file-active-line #morz .file-tree .tree-row.active {
+body.bt-file-active-line #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active {
   background: transparent;
   color: var(--bt-text, var(--btf-bt-text));
   font-weight: 600;
 }
 
 /* 细线贴着文件内容的缩进，而不是整行的最左边缘（否则会落在侧栏外沿）。 */
-body.bt-file-active-line #morz .file-tree .tree-row.active::after {
+body.bt-file-active-line #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active::after {
   content: ""; position: absolute; z-index: 1; top: 4px; bottom: 4px;
   left: calc(var(--tree-indent, 8px) - 6px);
   width: 3px; border-radius: 2px;
@@ -240,24 +242,24 @@ body.bt-file-active-line #morz .file-tree .tree-row.active::after {
 }
 
 /* 卡片式行：用伪元素在固定行高内缩进 2px，不动虚拟列表的 27px 行高。 */
-body.bt-file-card-rows #morz .file-tree .tree-row { background: transparent !important; }
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card) { background: transparent !important; }
 
-body.bt-file-card-rows #morz .file-tree .tree-row::before {
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)::before {
   content: ""; position: absolute; inset: 2px 1px; z-index: 0;
   border-radius: var(--bt-file-radius);
   background: color-mix(in srgb, var(--bt-text, var(--btf-bt-text)) 2.5%, transparent);
   pointer-events: none;
 }
 
-body.bt-file-card-rows #morz .file-tree .tree-row:hover::before {
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card):hover::before {
   background: var(--bt-accent-softer, var(--btf-bt-accent-softer));
 }
 
-body.bt-file-card-rows #morz .file-tree .tree-row.active::before {
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active::before {
   background: var(--bt-accent-soft, var(--btf-bt-accent-soft));
 }
 
-body.bt-file-card-rows #morz .file-tree .tree-row > * { position: relative; z-index: 1; }
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card) > * { position: relative; z-index: 1; }
 
 /* 文件类型图标：默认保留旧行为（只有图片/PDF 有图标），开关打开后 Markdown、
    代码、音视频、数据文件和压缩包也显示各自图标；槽位宽度不变，名字不位移。 */
@@ -340,29 +342,29 @@ body.bt-folder-colorful #morz .file-tree .tree-dir.selected {
 
 /* 层级引导线跟随所在文件夹的色调：Morz 在行上输出 data-parent-tone（最近父文件夹）。
    整行共用一个颜色（不再按层分色），和左侧彩色文件夹条保持一致。 */
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="0"] { --tree-guide-color: var(--bt-folder-0, var(--btf-bt-folder-0)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="0"] { --tree-guide-color: var(--bt-folder-0, var(--btf-bt-folder-0)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="1"] { --tree-guide-color: var(--bt-folder-1, var(--btf-bt-folder-1)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="1"] { --tree-guide-color: var(--bt-folder-1, var(--btf-bt-folder-1)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="2"] { --tree-guide-color: var(--bt-folder-2, var(--btf-bt-folder-2)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="2"] { --tree-guide-color: var(--bt-folder-2, var(--btf-bt-folder-2)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="3"] { --tree-guide-color: var(--bt-folder-3, var(--btf-bt-folder-3)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="3"] { --tree-guide-color: var(--bt-folder-3, var(--btf-bt-folder-3)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="4"] { --tree-guide-color: var(--bt-folder-4, var(--btf-bt-folder-4)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="4"] { --tree-guide-color: var(--bt-folder-4, var(--btf-bt-folder-4)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="5"] { --tree-guide-color: var(--bt-folder-5, var(--btf-bt-folder-5)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="5"] { --tree-guide-color: var(--bt-folder-5, var(--btf-bt-folder-5)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="6"] { --tree-guide-color: var(--bt-folder-6, var(--btf-bt-folder-6)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="6"] { --tree-guide-color: var(--bt-folder-6, var(--btf-bt-folder-6)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="7"] { --tree-guide-color: var(--bt-folder-7, var(--btf-bt-folder-7)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="7"] { --tree-guide-color: var(--bt-folder-7, var(--btf-bt-folder-7)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="8"] { --tree-guide-color: var(--bt-folder-8, var(--btf-bt-folder-8)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="8"] { --tree-guide-color: var(--bt-folder-8, var(--btf-bt-folder-8)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="9"] { --tree-guide-color: var(--bt-folder-9, var(--btf-bt-folder-9)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="9"] { --tree-guide-color: var(--bt-folder-9, var(--btf-bt-folder-9)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="10"] { --tree-guide-color: var(--bt-folder-10, var(--btf-bt-folder-10)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="10"] { --tree-guide-color: var(--bt-folder-10, var(--btf-bt-folder-10)); }
 
-body.bt-folder-colorful #morz .file-tree .tree-row[data-parent-tone="11"] { --tree-guide-color: var(--bt-folder-11, var(--btf-bt-folder-11)); }
+body.bt-folder-colorful #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)[data-parent-tone="11"] { --tree-guide-color: var(--bt-folder-11, var(--btf-bt-folder-11)); }
 
 /* ================= 文件夹细节 / 列表 / 标题 / 中文版式 / 分割线 / 勾选框 =================
    全部只改颜色、伪元素和背景，不改虚拟列表行高与文档内容。 */
@@ -490,11 +492,11 @@ body:not(.bt-folder-chevron) #morz .file-tree .tree-dir .mtree-chevron { visibil
 
 @supports not (color: color-mix(in srgb, red, blue)) {
 
-#morz .file-tree .tree-row.active:hover {
+#morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card).active:hover {
     background: rgba(70, 142, 235, 0.16);
   }
 
-body.bt-file-card-rows #morz .file-tree .tree-row::before {
+body.bt-file-card-rows #morz .file-tree .tree-row:not(.external-note-card):not(.external-image-card)::before {
     background: rgba(27, 36, 48, 0.03);
   }
 

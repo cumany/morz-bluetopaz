@@ -2,7 +2,7 @@
   "id": "blue-topaz",
   "name": "蓝托帕石",
   "nameEn": "Blue Topaz",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Cuman (Morz adaptation), whyt-byte & PKMer community (upstream Blue Topaz)",
   "description": "Blue Topaz 的 Morz 适配版：托帕蓝、蓝色标题阶梯（暗色绿→青→蓝→紫）、着色引言与圆角代码/表格卡片，明暗成对。",
   "repo": "cumany/morz-bluetopaz",
@@ -16,7 +16,7 @@
   "export": "export.css",
   "license": "MIT",
   "preview": "preview.jpg",
-  "changelog": "1.1.0：按 11 个槽位模块拆分，支持主题混搭；可按槽位借用或被其它底主题混入，主题设置按槽位分组。",
+  "changelog": "1.1.1：修复「文件树文件 · 行圆角 / 胶囊」样式影响独立窗口列表页卡片的问题，文件树行本身的圆角与选中底色保持不变。",
   "slots": [
     "colors",
     "typography",
